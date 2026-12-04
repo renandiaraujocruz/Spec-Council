@@ -1,0 +1,6 @@
+# Scripts also run under Git Bash/WSL on Windows: CRLF breaks bash and shebangs
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf

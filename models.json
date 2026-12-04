@@ -1,0 +1,52 @@
+{
+  "_comment": "Model pools per tool and capability tier. Tiers are a starting proposal: edit freely. 'family' drives diversity (different vendors = different blind spots). When --available is given, only those ids are drawn.",
+  "roles": {
+    "researcher":           { "tier": "standard", "effort": "high",   "panel": true },
+    "code-investigator":    { "tier": "standard", "effort": "high",   "panel": true },
+    "runtime-investigator": { "tier": "heavy",    "effort": "high",   "panel": true },
+    "devils-advocate":      { "tier": "heavy",    "effort": "high",   "panel": true },
+    "opportunity-explorer": { "tier": "standard", "effort": "high",   "panel": true },
+    "architect":            { "tier": "heavy",    "effort": "high",   "panel": true },
+    "business-user-ops":    { "tier": "standard", "effort": "medium", "panel": true },
+    "judge":                { "tier": "heavy",    "effort": "high",   "panel": false },
+    "summarizer":           { "tier": "light",    "effort": "low",    "panel": false }
+  },
+  "tools": {
+    "copilot": {
+      "models": [
+        { "id": "claude-opus-5.5",   "family": "anthropic", "tier": "heavy" },
+        { "id": "claude-fable-5.2",  "family": "anthropic", "tier": "heavy" },
+        { "id": "gpt-6.2-sol",       "family": "openai",    "tier": "heavy" },
+        { "id": "gpt-6.1-sol",       "family": "openai",    "tier": "heavy" },
+        { "id": "gemini-4-neon",     "family": "google",    "tier": "heavy" },
+        { "id": "grok-4.7",          "family": "xai",       "tier": "heavy" },
+
+        { "id": "claude-sonnet-5.5", "family": "anthropic", "tier": "standard" },
+        { "id": "claude-sonnet-5",   "family": "anthropic", "tier": "standard" },
+        { "id": "gpt-6.2-astra",     "family": "openai",    "tier": "standard" },
+        { "id": "gpt-6.1-terra",     "family": "openai",    "tier": "standard" },
+        { "id": "gpt-5.3-codex",     "family": "openai",    "tier": "standard" },
+        { "id": "gemini-4-argon",    "family": "google",    "tier": "standard" },
+        { "id": "gemini-4-carbon",   "family": "google",    "tier": "standard" },
+        { "id": "grok-4.6",          "family": "xai",       "tier": "standard" },
+        { "id": "kimi-k3",           "family": "moonshot",  "tier": "standard" },
+        { "id": "mai-code-2",        "family": "microsoft", "tier": "standard" },
+
+        { "id": "claude-haiku-5.5",  "family": "anthropic", "tier": "light" },
+        { "id": "gpt-6-luna",        "family": "openai",    "tier": "light" },
+        { "id": "gemini-3.8-flash",  "family": "google",    "tier": "light" },
+        { "id": "gemini-4-hydrogen", "family": "google",    "tier": "light" },
+        { "id": "mai-code-2-flash",  "family": "microsoft", "tier": "light" }
+      ]
+    },
+    "claude": {
+      "_comment": "Claude Code's Agent tool takes a model alias per call, so diversity is limited to Claude models (see README for external panelists). Each alias is its own 'family' so the panel still mixes them.",
+      "models": [
+        { "id": "opus",   "family": "claude-opus",   "tier": "heavy" },
+        { "id": "fable",  "family": "claude-fable",  "tier": "heavy" },
+        { "id": "sonnet", "family": "claude-sonnet", "tier": "standard" },
+        { "id": "haiku",  "family": "claude-haiku",  "tier": "light" }
+      ]
+    }
+  }
+}
