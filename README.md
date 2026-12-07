@@ -35,6 +35,9 @@ What they do:
   (generated files carry a marker; **edit `roles/*.md` and rerun the installer**, not the generated files);
 - warn about CRLF in bash/python scripts and about a missing Python.
 
+Copilot reads personal skills from both `~/.copilot/skills` and `~/.agents/skills`; the skill lives only in the
+latter, so it is listed once.
+
 Options: `-NoAgents` / `--no-agents` (skill only), `-Uninstall` / `--uninstall` (removes links and generated agents;
 never deletes the skill's content or files without the marker).
 
@@ -142,4 +145,6 @@ install.ps1 / .sh     install/uninstall
 - **No Python on Windows**: the draw uses `pick_models.ps1`; for `thread_dump_summary.py` install Python 3 or use
   `wsl python3` with paths converted by `wslpath`.
 - **MAT not found**: `heap_dump_report` exits with code 3 and explains how to install it or generate a histogram.
+- **Skill listed twice in Copilot**: an old link in `~/.copilot/skills/spec-council` duplicates the one in
+  `~/.agents/skills`; remove the link (the installer never creates it).
 - **Agents don't show up**: restart the tool; check that the `council-*` files were generated.
