@@ -43,7 +43,7 @@ def pool_of(name):
     while prev != name:
         prev = name
         name = re.sub(r'[-_#.\s]*\d+$', '', name)
-    return name or "(sem nome)"
+    return name or "(unnamed)"
 
 
 def parse_dump(text):
@@ -158,7 +158,7 @@ def summarize(label, threads, deadlocks, frames, top):
         ],
         "contended_monitors": [
             {"monitor": addr, "waiters": len(names), "examples": names[:5],
-             "owner": owners.get(addr, ("(dono não encontrado)", None, None, []))[0],
+             "owner": owners.get(addr, ("(owner not found)", None, None, []))[0],
              "class": owners.get(addr, (None, None, None, []))[1],
              "owner_state": owners.get(addr, (None, None, None, []))[2],
              "owner_frames": owners.get(addr, (None, None, None, []))[3]}
@@ -198,39 +198,39 @@ def cross_dump(parsed, top):
 
 
 def to_markdown(per_dump, cross):
-    out = ["# Resumo de thread dumps", ""]
+    out = ["# Thread dump summary", ""]
     previous_deadlocks = None
     for d in per_dump:
         out += [f"## {d['dump']}",
-                f"- Threads: **{d['threads']}** (ociosas aguardando trabalho: {d['idle']}; internas da JVM: {d['jvm_internal']})",
-                "- Estados: " + ", ".join(f"{k}={v}" for k, v in d["states"].items())]
+                f"- Threads: **{d['threads']}** (idle, waiting for work: {d['idle']}; JVM-internal: {d['jvm_internal']})",
+                "- States: " + ", ".join(f"{k}={v}" for k, v in d["states"].items())]
         if d["deadlocks"] and d["deadlocks"] == previous_deadlocks:
-            out += ["", "### ⚠️ DEADLOCK: o mesmo do dump anterior (persiste)"]
+            out += ["", "### ⚠️ DEADLOCK: same as the previous dump (persists)"]
         elif d["deadlocks"]:
-            out += ["", "### ⚠️ DEADLOCK detectado", "```", *[x for dl in d["deadlocks"] for x in dl.splitlines()], "```"]
+            out += ["", "### ⚠️ DEADLOCK detected", "```", *[x for dl in d["deadlocks"] for x in dl.splitlines()], "```"]
         previous_deadlocks = d["deadlocks"]
-        out += ["", "### Pools (prefixo do nome)", "| Pool | Total | Estados |", "|---|---|---|"]
+        out += ["", "### Pools (name prefix)", "| Pool | Total | States |", "|---|---|---|"]
         out += [f"| `{p['pool']}` | {p['total']} | " + ", ".join(f"{k}={v}" for k, v in p["states"].items()) + " |" for p in d["pools"]]
         if d["contended_monitors"]:
-            out += ["", "### Monitores disputados", "| Monitor | Classe | Esperando | Dono (estado) | Frames do dono |", "|---|---|---|---|---|"]
+            out += ["", "### Contended monitors", "| Monitor | Class | Waiting | Owner (state) | Owner frames |", "|---|---|---|---|---|"]
             for m in d["contended_monitors"]:
                 out.append(f"| {m['monitor']} | {m['class'] or ''} | {m['waiters']} | `{m['owner']}` ({m['owner_state'] or '?'}) | "
                            + "<br>".join(f"`{f}`" for f in m["owner_frames"]) + " |")
         if d["parked_on"]:
-            out += ["", "### Estacionadas (park) em sincronizadores, exceto ociosas"]
+            out += ["", "### Parked on synchronizers (excluding idle)"]
             out += [f"- {k}: {v}" for k, v in d["parked_on"].items()]
-        out += ["", "### Assinaturas de stack mais frequentes (exceto ociosas)"]
+        out += ["", "### Most frequent stack signatures (excluding idle)"]
         for s in d["top_signatures"]:
-            out.append(f"- **{s['count']}× {s['state']}** — ex.: " + ", ".join(f"`{n}`" for n in s["examples"]))
+            out.append(f"- **{s['count']}× {s['state']}** — e.g.: " + ", ".join(f"`{n}`" for n in s["examples"]))
             out += [f"    - `{f}`" for f in s["frames"]]
         out.append("")
     if cross:
-        out += ["## Entre dumps",
-                "- Quantidade de threads por dump: " + " → ".join(map(str, cross["thread_counts"])), ""]
-        out += [f"### Threads presas (mesmo estado e frames em todos os dumps, exceto ociosas e internas): {cross['stuck_total']}"]
+        out += ["## Across dumps",
+                "- Thread count per dump: " + " → ".join(map(str, cross["thread_counts"])), ""]
+        out += [f"### Stuck threads (same state and frames in every dump, excluding idle and internal): {cross['stuck_total']}"]
         out += [f"- `{s['thread']}` {s['state']}: " + " ← ".join(f"`{f}`" for f in s["frames"]) for s in cross["stuck_non_idle"]]
         if cross["top_cpu_delta"]:
-            out += ["", "### Maior consumo de CPU entre o primeiro e o último dump", "| Thread | Δ CPU (ms) | Estado | Frames |", "|---|---|---|---|"]
+            out += ["", "### Top CPU consumers between the first and last dump", "| Thread | Δ CPU (ms) | State | Frames |", "|---|---|---|---|"]
             out += [f"| `{c['thread']}` | {c['cpu_delta_ms']} | {c['state']} | " + "<br>".join(f"`{f}`" for f in c["frames"]) + " |"
                     for c in cross["top_cpu_delta"]]
     return "\n".join(out) + "\n"
@@ -250,7 +250,7 @@ def main(argv=None):
             threads, deadlocks = parse_dump(text)
             parsed.append((label, threads, deadlocks))
     if not any(threads for _, threads, _ in parsed):
-        sys.exit("nenhuma thread reconhecida: o arquivo é um thread dump HotSpot (jstack/jcmd Thread.print)?")
+        sys.exit("no thread recognized: is the file a HotSpot thread dump (jstack/jcmd Thread.print)?")
     per_dump = [summarize(label, threads, dl, a.frames, a.top) for label, threads, dl in parsed]
     cross = cross_dump(parsed, a.top)
     if hasattr(sys.stdout, "reconfigure"):

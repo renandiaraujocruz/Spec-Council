@@ -1,39 +1,40 @@
-# Brief — <título>
+<!-- Template structure in English. Write the brief in the user's language (LANGUAGE), translating headings and labels. -->
+# Brief — <title>
 
-- **Data**: <AAAA-MM-DD> · **Modo**: idea | analysis | diagnosis · **Profundidade**: quick | full
-- **Autor**: <usuário> · **Run**: <slug>
+- **Date**: <YYYY-MM-DD> · **Mode**: idea | analysis | diagnosis · **Depth**: quick | full · **Language**: <LANGUAGE>
+- **Author**: <user> · **Run**: <slug>
 
-## 1. Contexto
-<situação atual, histórico, por que agora>
+## 1. Context
+<current situation, history, why now>
 
-## 2. Objetivo e critérios de sucesso
-- Objetivo:
-- Critérios de sucesso (mensuráveis):
+## 2. Goal and success criteria
+- Goal:
+- Success criteria (measurable):
 
-## 3. Escopo
-- **Dentro**:
-- **Fora**:
+## 3. Scope
+- **In**:
+- **Out**:
 
-## 4. Restrições
-<prazo, orçamento, tecnologia obrigatória, regulatório, equipe, janelas de mudança>
+## 4. Constraints
+<deadline, budget, mandatory technology, regulatory, team, change windows>
 
-## 5. Partes interessadas
+## 5. Stakeholders
 
-## 6. Premissas (explícitas e implícitas)
-| # | Premissa | Importância | Evidência | Como validar |
+## 6. Assumptions (explicit and implicit)
+| # | Assumption | Importance | Evidence | How to validate |
 |---|---|---|---|---|
 
-## 7. Incógnitas e perguntas abertas
+## 7. Unknowns and open questions
 
-## 8. Sintomas e linha do tempo (modo diagnosis)
-- Início / fim / frequência:
-- Mudanças recentes (deploys, config, volume):
-- Hipóteses iniciais do autor:
+## 8. Symptoms and timeline (diagnosis mode)
+- Start / end / frequency:
+- Recent changes (deploys, config, volume):
+- Author's initial hypotheses:
 
-## 9. Inventário de fontes de evidência
-| Fonte | Tipo | Local / acesso | Janela | Observações |
+## 9. Evidence source inventory
+| Source | Type | Location / access | Window | Notes |
 |---|---|---|---|---|
-| | repositório / thread dump / heap dump / logs / Grafana MCP / DB MCP / docs | | | |
+| | repository / thread dump / heap dump / logs / Grafana MCP / DB MCP / docs | | | |
 
-## 10. Texto original do autor
-<brain dump preservado na íntegra>
+## 10. Author's original text
+<brain dump preserved verbatim, in its original language>

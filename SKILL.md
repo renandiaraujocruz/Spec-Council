@@ -4,16 +4,21 @@ description: >
   Structured, multi-model "council" to expand and stress-test a problem specification: solution architecture,
   systems analysis, new ideas, code investigation and production diagnosis (thread dumps, heap dumps, Grafana
   metrics, database telemetry). Use when the user wants to specify, refine, challenge or investigate something in
-  depth and find blind spots — weaknesses, strengths, risks and opportunities — e.g. "especificar", "analisar",
-  "investigar", "diagnosticar", "conselho", "council", "brainstorm", "revisar ideia/arquitetura", "pontos fracos",
-  "red team", "spec council", "/spec-council". Also to resume a previous council run.
+  depth and find blind spots — weaknesses, strengths, risks and opportunities — e.g. "specify", "analyze",
+  "investigate", "diagnose", "council", "brainstorm", "review this idea/architecture", "weak points",
+  "red team", "spec council", "/spec-council" (in any language). Also to resume a previous council run.
 license: MIT
 ---
 # Spec Council
 
 A facilitated method in which diverse agents — **different models, different lenses** — expand the user's detailed
 description, gather evidence, challenge it, debate only where they disagree, and an independent judge synthesizes
-a prioritized dossier. Prompts are in English; **everything written for the user is in Brazilian Portuguese**.
+a prioritized dossier.
+
+**Language.** Instructions, role prompts and templates are written in English. **Everything written for the user** —
+progress notes, questions, the brief, every report and the final synthesis — is in the **language the user used to
+start the conversation** (`LANGUAGE`, recorded in the brief and in `run.json`). Switch only if the user explicitly
+asks for another language.
 
 `SKILL_DIR` = the folder containing this file (resolve symlinks/junctions; e.g. `~/.agents/skills/spec-council`).
 
@@ -25,24 +30,25 @@ a prioritized dossier. Prompts are in English; **everything written for the user
   non-read-only). Batch questions into a single form. Never ask about things you can discover yourself.
 - **Read-only** on systems, data and code. Mask personal data and secrets everywhere.
 - **Model diversity is the point**: always dispatch council roles with the model drawn by the picker (§3), passing
-  the model **per call**. This is an explicit user requirement of this skill.
+  the model **per call**. This is an explicit requirement of this skill.
 - Keep the user informed with short progress notes per phase.
 
 ## 1. Intake (phase 0)
-1. Create the run folder (`RUN_DIR`):
+1. Detect `LANGUAGE` from the user's first message (e.g. `pt-BR`, `en`, `es`).
+2. Create the run folder (`RUN_DIR`):
    - If the harness gives you a session folder (Copilot: `<session-state>/<id>/files/`), use `<that>/council/<YYYY-MM-DD>-<slug>/`.
    - Otherwise (e.g. Claude Code): `~/.agents/council-runs/<YYYY-MM-DD>-<slug>/`.
    - If the user named a destination, use it.
-2. Write `00-brief.md` from `templates/brief.md`, preserving the user's original text in section 10.
+3. Write `00-brief.md` from `templates/brief.md` in `LANGUAGE`, preserving the user's original text in section 10.
    Classify **MODE**: `idea` (new idea/solution), `analysis` (existing system/architecture/process), `diagnosis`
    (problem/incident/bug). Choose **DEPTH**: `quick` by default; `full` when the user asks, or when stakes/complexity
    are high (production incident with business impact, one-way-door architecture decision, regulatory exposure).
-3. **Evidence source inventory** (brief §9): repositories/paths in the workspace; artifacts the user mentioned
+4. **Evidence source inventory** (brief §9): repositories/paths in the workspace; artifacts the user mentioned
    (thread dumps, heap dumps/histograms, logs, traces, exports); **MCP servers present in your tool list** (e.g.
    Grafana, databases, issue trackers, docs); time window; environment. Note what is missing.
-4. Apply `lenses/assumption-mapping.md` to the brief. Ask the user only about critical gaps (one form). For missing
+5. Apply `lenses/assumption-mapping.md` to the brief. Ask the user only about critical gaps (one form). For missing
    runtime evidence, tell them exactly what to collect (see `lenses/thread-dump.md`, `lenses/heap-dump.md`).
-5. Show the user a 5-line summary of the brief (mode, depth, roster, sources) and continue — no approval wait unless
+6. Show the user a 5-line summary of the brief (mode, depth, roster, sources) and continue — no approval wait unless
    something critical is unclear.
 
 ## 2. Roster
@@ -72,8 +78,8 @@ diversity in the panel, gives the judge a model not used by any panel member and
      (or `powershell -NoProfile -ExecutionPolicy Bypass -File ...` on Windows).
    - No runtime at all: apply the algorithm by hand — for each role take the required tier, prefer the least-used
      family, then the least-used model; judge: a model not used by the panel; record `seed: "manual"`.
-4. Save the JSON into `run.json` (see §8). Honor user overrides (`modelo X para o juiz`, `sem rodízio`, `seed S`)
-   and record them. Reuse the same model per role across rounds of a run.
+4. Save the JSON into `run.json` (see §8). Honor user overrides (e.g. "model X for the judge", "no rotation",
+   "seed S") and record them. Reuse the same model per role across rounds of a run.
 5. Report any picker `warnings` to the user in one line.
 
 ## 4. Dispatching a role
@@ -85,16 +91,16 @@ Dispatch each role as a **subagent**, in parallel when they are independent:
 - Other harnesses without per-call model selection: run roles sequentially in the main session, and state in
   `run.json` that diversity was not achieved.
 
-Prompt template (fill the brackets; keep it in English):
+Prompt template (fill the brackets; keep the prompt itself in English):
 ```
 You are the <ROLE> member of a spec council run. Model id: <MODEL> (write it in your report header).
-SKILL_DIR=<abs path>  RUN_DIR=<abs path>  ROUND=<n>  MODE=<mode>  DEPTH=<depth>
+SKILL_DIR=<abs path>  RUN_DIR=<abs path>  ROUND=<n>  MODE=<mode>  DEPTH=<depth>  LANGUAGE=<language>
 1. Read SKILL_DIR/roles/_contract.md and SKILL_DIR/roles/<ROLE>.md and follow them strictly.
    Lenses and templates referenced there are under SKILL_DIR.
 2. Read RUN_DIR/00-brief.md and, if present, RUN_DIR/01-evidence.md.
    <ROUND>=2+: also read RUN_DIR/02-council/round-<n>/_packet.md (anonymized findings and disputes) and answer every dispute.
 3. Context: <repos/paths, artifact paths, MCP servers available, time window, constraints, how to run Python (§6)>.
-4. Write your report to RUN_DIR/02-council/round-<n>/<ROLE>.md (create folders as needed).
+4. Write your report in LANGUAGE to RUN_DIR/02-council/round-<n>/<ROLE>.md (create folders as needed).
    If you cannot write files, return the full report as your final message instead.
 5. Final message: summary of at most 10 lines. Do not try to identify other council members.
 ```
@@ -127,17 +133,20 @@ If a member fails or times out, retry once with the next model the picker would 
 - Grafana / database MCPs: read-only, bounded windows, baseline comparison — `lenses/metrics-red-use.md`, `lenses/database.md`.
   Subagents inherit the session's MCP servers in Copilot and Claude Code; if one is not reachable from a subagent,
   query it yourself and save the results under `RUN_DIR/evidence/` for the members.
+- Helper scripts print in English; translate what you show the user into `LANGUAGE`.
 
 ## 7. Resume and iterate
 `spec-council resume <slug or path>`: read `run.json` and the dossier; ask what changed (new evidence, validation
-results, scope change); append to `00-brief.md` (section "Atualizações"), rerun from the earliest affected phase
-with the **same seed and assignments** unless the user asks for a new draw; the judge produces `03-synthesis.md`
-again (keep the old one as `03-synthesis.v<N>.md`).
+results, scope change); append to `00-brief.md` (section "Updates", written in `LANGUAGE`), rerun from the earliest
+affected phase with the **same seed and assignments** unless the user asks for a new draw; the judge produces
+`03-synthesis.md` again (keep the old one as `03-synthesis.v<N>.md`). Keep the run's `LANGUAGE` unless the user
+asks to change it.
 
 ## 8. `run.json`
 ```json
 {
   "slug": "...", "created_at": "ISO-8601", "tool": "copilot|claude|other", "mode": "...", "depth": "...",
+  "language": "pt-BR",
   "picker": { "...": "full picker JSON (seed, assignments, warnings)" },
   "overrides": ["user requested ..."],
   "rounds": [ { "n": 0, "roles": ["researcher"] }, { "n": 1, "roles": ["..."], "disputes": 3 } ],

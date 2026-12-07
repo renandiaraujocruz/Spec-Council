@@ -38,27 +38,27 @@ function Read-Histogram([string]$path) {
 
 $first = $Files[0]
 if ($first -match '\.(hprof|hprof\.gz|bin)$') {
-    if (-not (Test-Path $first)) { throw "ERRO: $first não encontrado" }
+    if (-not (Test-Path $first)) { throw "ERROR: $first not found" }
     $mat = Find-Mat
     if (-not $mat) {
         [Console]::Error.WriteLine(@'
-Eclipse MAT não encontrado (defina MAT_HOME com a pasta que contém ParseHeapDump.bat).
-- Download: https://eclipse.dev/mat/download/ (standalone; MAT 1.17+ requer Java 21+).
-- Ajuste a memória em MemoryAnalyzer.ini (-Xmx maior que o heap analisado, ex.: -Xmx8g).
-- Alternativa sem MAT: com a aplicação rodando, colete 2-3 histogramas espaçados no tempo
+Eclipse MAT not found (set MAT_HOME to the folder containing ParseHeapDump.bat).
+- Download: https://eclipse.dev/mat/download/ (standalone; MAT 1.17+ requires Java 21+).
+- Set the memory in MemoryAnalyzer.ini (-Xmx larger than the analyzed heap, e.g. -Xmx8g).
+- Alternative without MAT: while the application is running, collect 2-3 histograms spaced in time
     jcmd <pid> GC.class_histogram > histo-HHMMSS.txt
-  e rode este script sobre eles para ver o crescimento por classe.
+  and run this script on them to see growth per class.
 '@)
         exit 3
     }
     $heap = (Resolve-Path $first).Path
     $base = $heap -replace '\.[^.\\]+$', ''
     $out = "${base}_mat"
-    [Console]::Error.WriteLine("Rodando MAT headless ($mat) — pode levar vários minutos e exige memória ~ tamanho do heap...")
+    [Console]::Error.WriteLine("Running MAT headless ($mat) — this may take several minutes and needs memory ~ heap size...")
     & $mat $heap 'org.eclipse.mat.api:suspects' 'org.eclipse.mat.api:overview' 'org.eclipse.mat.api:top_components' 2>&1 | ForEach-Object { [Console]::Error.WriteLine($_) }
     New-Item -ItemType Directory -Force $out | Out-Null
     $zips = @('Leak_Suspects', 'System_Overview', 'Top_Components') | ForEach-Object { "${base}_$_.zip" } | Where-Object { Test-Path $_ }
-    if (-not $zips) { throw 'ERRO: MAT não gerou os relatórios .zip ao lado do heap' }
+    if (-not $zips) { throw 'ERROR: MAT did not produce the .zip reports next to the heap' }
     foreach ($z in $zips) {
         $name = ([IO.Path]::GetFileNameWithoutExtension($z)) -replace ('^' + [regex]::Escape([IO.Path]::GetFileName($base)) + '_'), ''
         $dir = Join-Path $out $name
@@ -67,27 +67,27 @@ Eclipse MAT não encontrado (defina MAT_HOME com a pasta que contém ParseHeapDu
         ($pages | Where-Object { Test-Path $_ } | ForEach-Object { ConvertFrom-Html ([IO.File]::ReadAllText($_)) }) -join "`n" |
             Set-Content -Encoding utf8 (Join-Path $out "$name.txt")
     }
-    "# Relatórios do MAT (texto) em $out"
-    Get-ChildItem $out -Filter *.txt | ForEach-Object { "- $($_.FullName) ($((Get-Content $_.FullName).Count) linhas)" }
+    "# MAT reports (text) in $out"
+    Get-ChildItem $out -Filter *.txt | ForEach-Object { "- $($_.FullName) ($((Get-Content $_.FullName).Count) lines)" }
     ''
-    '## Leak Suspects (início)'
+    '## Leak Suspects (beginning)'
     $ls = Join-Path $out 'Leak_Suspects.txt'
-    if (Test-Path $ls) { Get-Content $ls -TotalCount 80 } else { '(sem Leak Suspects)' }
+    if (Test-Path $ls) { Get-Content $ls -TotalCount 80 } else { '(no Leak Suspects)' }
     exit 0
 }
 
 $histos = @()
 foreach ($f in $Files) {
-    if (-not (Test-Path $f)) { throw "ERRO: $f não encontrado" }
+    if (-not (Test-Path $f)) { throw "ERROR: $f not found" }
     $h = Read-Histogram $f
-    if (-not $h.Count) { [Console]::Error.WriteLine("ERRO: $f não parece um histograma (jcmd GC.class_histogram / jmap -histo)"); exit 1 }
+    if (-not $h.Count) { [Console]::Error.WriteLine("ERROR: $f does not look like a histogram (jcmd GC.class_histogram / jmap -histo)"); exit 1 }
     $histos += , $h
 }
 $last = $histos[-1]
-'# Histograma de classes'
+'# Class histogram'
 ''
-"## Top $top por bytes — $($Files[-1])"
-'| Classe | Instâncias | Bytes |'
+"## Top $top by bytes — $($Files[-1])"
+'| Class | Instances | Bytes |'
 '|---|---:|---:|'
 $last.GetEnumerator() | Sort-Object { $_.Value[1] } -Descending | Select-Object -First $top |
     ForEach-Object { '| `{0}` | {1} | {2} |' -f $_.Key, $_.Value[0], $_.Value[1] }
@@ -95,8 +95,8 @@ $last.GetEnumerator() | Sort-Object { $_.Value[1] } -Descending | Select-Object 
 if ($histos.Count -ge 2) {
     $h0 = $histos[0]
     ''
-    "## Crescimento: $($Files[0]) → $($Files[-1]) (top $top por Δ bytes)"
-    '| Classe | Δ instâncias | Δ bytes | Bytes no fim |'
+    "## Growth: $($Files[0]) → $($Files[-1]) (top $top by Δ bytes)"
+    '| Class | Δ instances | Δ bytes | Bytes at end |'
     '|---|---:|---:|---:|'
     $last.GetEnumerator() | ForEach-Object {
         $prev = if ($h0.ContainsKey($_.Key)) { $h0[$_.Key] } else { @(0, 0) }
@@ -105,7 +105,7 @@ if ($histos.Count -ge 2) {
         ForEach-Object { '| `{0}` | {1:+#;-#;+0} | {2:+#;-#;+0} | {3} |' -f $_.Class, $_.DI, $_.DB, $_.End }
     if ($histos.Count -ge 3) {
         ''
-        'Classes que cresceram (bytes) em **todos** os intervalos consecutivos:'
+        'Classes that grew (bytes) in **every** consecutive interval:'
         $mono = @($h0.Keys | Where-Object {
                 $k = $_; $ok = $true
                 for ($i = 1; $i -lt $histos.Count; $i++) {
@@ -113,6 +113,6 @@ if ($histos.Count -ge 2) {
                 }
                 $ok
             } | Sort-Object { $_ } -Culture 'en-US')
-        "- $($mono.Count) classes; primeiras: $(($mono | Select-Object -First 15 | ForEach-Object { '`' + $_ + '`' }) -join ',')"
+        "- $($mono.Count) classes; first: $(($mono | Select-Object -First 15 | ForEach-Object { '`' + $_ + '`' }) -join ',')"
     }
 }

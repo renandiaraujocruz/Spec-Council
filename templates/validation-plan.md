@@ -1,15 +1,16 @@
-# Plano de validação — <título>
+<!-- Template structure in English. Write the plan in the user's language (LANGUAGE), translating headings and labels. -->
+# Validation plan — <title>
 
-| # | Pergunta / hipótese / premissa | Experimento (spike, POC, consulta, teste de carga, protótipo) | Critério de sucesso/refutação | Custo | Ordem |
+| # | Question / hypothesis / assumption | Experiment (spike, POC, query, load test, prototype) | Success/refutation criterion | Cost | Order |
 |---|---|---|---|---|---|
 
-## Detalhamento
-### V1 · <nome>
-- **Objetivo**:
-- **Como executar** (passos/comandos):
-- **Dados necessários**:
-- **Resultado esperado se a hipótese for verdadeira / falsa**:
-- **Riscos do experimento** (ex.: carga em produção) e mitigação:
+## Details
+### V1 · <name>
+- **Goal**:
+- **How to run it** (steps/commands):
+- **Data needed**:
+- **Expected result if the hypothesis is true / false**:
+- **Experiment risks** (e.g. load on production) and mitigation:
 
-## Retroalimentação
-Após executar, registre os resultados e reabra o ciclo com `spec-council resume <run>` para atualizar evidências e síntese.
+## Feedback loop
+After running it, record the results and reopen the cycle with `spec-council resume <run>` to update evidence and synthesis.

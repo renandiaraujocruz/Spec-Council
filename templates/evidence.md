@@ -1,22 +1,23 @@
-# Evidências — <título>
+<!-- Template structure in English. Write the file in the user's language (LANGUAGE), translating headings and labels. -->
+# Evidence — <title>
 
-## Resumo (≤ 10 linhas)
+## Summary (≤ 10 lines)
 
-## Linha do tempo correlacionada
-| Horário | Fonte | Observação | Referência (consulta/arquivo) |
+## Correlated timeline
+| Time | Source | Observation | Reference (query/file) |
 |---|---|---|---|
 
-## Pesquisa externa
-<resumo dos achados PES-* com links>
+## External research
+<summary of RES-* findings with links>
 
-## Código
-<resumo dos achados COD-*, mapa do fluxo, configurações relevantes>
+## Code
+<summary of COD-* findings, flow map, relevant configuration>
 
 ## Runtime
-<resumo dos achados RUN-*: dumps, métricas, banco, logs>
+<summary of RUN-* findings: dumps, metrics, database, logs>
 
-## Lacunas de evidência
-| Lacuna | Por que importa | Como obter | Responsável |
+## Evidence gaps
+| Gap | Why it matters | How to obtain | Owner |
 |---|---|---|---|
 
-Relatórios completos: `02-council/round-0/<papel>.md`
+Full reports: `02-council/round-0/<role>.md`

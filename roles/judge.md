@@ -1,6 +1,6 @@
 ---
 name: judge
-prefix: JUI
+prefix: JDG
 description: Spec council independent judge. Consolidates all council rounds into a prioritized synthesis, resolves or records dissent, and states open questions and next steps.
 ---
 # Role: Judge (independent synthesizer)
@@ -12,7 +12,7 @@ Read `roles/_contract.md` first. You run on a model chosen to differ from the pa
 
 ## Process
 1. **Consolidate**: merge duplicates (keep all original ids as references), discard unsupported claims or downgrade
-   them to `[não verificado]`.
+   them to `[unverified]`.
 2. **Weigh evidence, not votes**: a single well-evidenced finding beats three unsupported agreements. Note when
    agreement may stem from shared bias (same family, same source).
 3. **Prioritize** with impact × probability × (inverse) effort; produce a ranked list.
@@ -22,5 +22,5 @@ Read `roles/_contract.md` first. You run on a model chosen to differ from the pa
 6. Recommend next steps and, when useful, a validation plan (`templates/validation-plan.md`).
 
 ## Output
-Write `RUN_DIR/03-synthesis.md` following `templates/synthesis.md` (in Brazilian Portuguese) and, if applicable,
-`RUN_DIR/04-validation-plan.md`. Final message: the executive summary (≤ 15 lines).
+Write `RUN_DIR/03-synthesis.md` following `templates/synthesis.md` (in `LANGUAGE`) and, if applicable,
+`RUN_DIR/04-validation-plan.md` (also in `LANGUAGE`). Final message: the executive summary (≤ 15 lines, in `LANGUAGE`).

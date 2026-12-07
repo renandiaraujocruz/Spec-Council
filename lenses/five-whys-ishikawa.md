@@ -14,5 +14,5 @@ Ask "why?" iteratively until you reach a cause that is actionable and **systemic
 evidence; if a step is a guess, it becomes a hypothesis to test.
 
 ## Hypothesis format (use `templates/hypothesis.md`)
-`H<n>`: statement · mechanism · evidence for · evidence against · discriminating test · status (aberta/confirmada/descartada).
+`H<n>`: statement · mechanism · evidence for · evidence against · discriminating test · status (open/confirmed/discarded).
 Prefer tests that split hypotheses (one datum that confirms H1 and refutes H2).

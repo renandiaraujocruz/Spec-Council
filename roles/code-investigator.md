@@ -22,5 +22,6 @@ Ground the discussion in what the code **actually** does, not what people believ
 
 ## Output specifics
 - Finding prefix `COD`. Every finding cites `path:line` (or a symbol) and quotes at most a few relevant lines.
-- Include `## Mapa do fluxo` (short textual or Mermaid sequence) and `## Configurações relevantes` (key → value → file).
+- Include a `## Flow map` section (short textual or Mermaid sequence) and a `## Relevant configuration` section
+  (key → value → file).
 - Never run code that mutates state; builds/tests only if harmless and allowed by the brief.

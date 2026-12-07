@@ -25,4 +25,4 @@ Assume the plan **will fail** or the favored diagnosis **is wrong**, and find ou
 - Do not attack strawmen: quote the part of the brief/evidence you challenge.
 
 ## Output specifics
-- Finding prefix `ADV`. Add `## Top 3 formas de isso dar errado` at the top, ordered by impact × probability.
+- Finding prefix `ADV`. Add a `## Top 3 ways this goes wrong` section at the top, ordered by impact × probability.

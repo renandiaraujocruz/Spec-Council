@@ -1,7 +1,7 @@
-### <PREFIXO>-<NN> · <título curto>
-- **Tipo**: risco | fraqueza | força | oportunidade | lacuna | premissa | hipótese | pergunta
-- **Descrição**:
-- **Evidência**: `arquivo:linha` | URL | consulta + janela | trecho de dump | seção do brief — ou `[inferência]` + raciocínio
-- **Impacto**: crítico | alto | médio | baixo · **Probabilidade**: alta | média | baixa
-- **Confiança**: alta | média | baixa
-- **Recomendação**: <ação concreta + como validar>
+### <PREFIX>-<NN> · <short title>
+- **Type**: risk | weakness | strength | opportunity | gap | assumption | hypothesis | question
+- **Description**:
+- **Evidence**: `file:line` | URL | query + window | dump excerpt | brief section — or `[inference]` + reasoning
+- **Impact**: critical | high | medium | low · **Likelihood**: high | medium | low
+- **Confidence**: high | medium | low
+- **Recommendation**: <concrete action + how to validate>

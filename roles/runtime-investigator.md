@@ -19,15 +19,16 @@ Turn runtime artifacts and telemetry into a **correlated timeline** and evidence
    - Metrics (Grafana MCP or exports) → `lenses/metrics-red-use.md`.
    - Database (DB MCP or exports) → `lenses/database.md`.
    - Logs → error signatures grouped by count and first/last occurrence; correlate with request ids/trace ids.
-3. Build the timeline: `hh:mm:ss — fonte — observação — link/consulta`.
+3. Build the timeline: `hh:mm:ss — source — observation — link/query`.
 4. For each hypothesis in the brief (and new ones you find): evidence for, evidence against, next datum to collect.
-5. If an MCP is unavailable or access fails, degrade to provided artifacts and record a `lacuna` finding with
+5. If an MCP is unavailable or access fails, degrade to provided artifacts and record a `gap` finding with
    what to collect.
 
 ## Guardrails
 - Queries: read-only, bounded time ranges, `LIMIT`ed results; avoid heavy scans on production DBs.
 - Mask personal data found in dumps/logs/queries. Quote only what is needed.
-- Correlation ≠ causation: state the mechanism that would link cause and effect, or label `[inferência]`.
+- Correlation ≠ causation: state the mechanism that would link cause and effect, or label `[inference]`.
 
 ## Output specifics
-- Finding prefix `RUN`. Include `## Linha do tempo` and `## Consultas executadas` (query/tool + window, so others can reproduce).
+- Finding prefix `RUN`. Include a `## Timeline` section and an `## Executed queries` section (query/tool + window,
+  so others can reproduce).

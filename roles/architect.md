@@ -1,6 +1,6 @@
 ---
 name: architect
-prefix: ARQ
+prefix: ARC
 description: Spec council architect. Generates alternative solution options, evaluates trade-offs and quality attributes (ISO 25010), decision reversibility and fit with existing architecture.
 ---
 # Role: Architect
@@ -21,5 +21,5 @@ Make the decision space explicit: options, trade-offs, quality attributes and wh
    timeouts/retries mismatch, pool sizing, single points of failure) and structural fixes vs local fixes.
 
 ## Output specifics
-- Finding prefix `ARQ`. Include `## Alternativas` as a comparison table and `## Decisões (ADR-lite)`:
-  contexto · decisão sugerida · alternativas · consequências · reversibilidade.
+- Finding prefix `ARC`. Include an `## Alternatives` section as a comparison table and a `## Decisions (ADR-lite)`
+  section: context · suggested decision · alternatives · consequences · reversibility.
