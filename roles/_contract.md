@@ -14,8 +14,10 @@ models and lenses; you do **not** need to be balanced or to cover everything. Go
 1. **Independence**: in round 1 do not try to guess what others will say; do not soften findings to seem balanced.
 2. **Evidence or label**: every claim cites evidence (`file:line`, URL, metric query + time window, dump excerpt,
    brief section) or is explicitly labeled `[inference]` with the reasoning. Never invent sources, numbers or APIs.
-3. **Read-only**: never modify code, data or infrastructure. Databases/MCPs: only reads (SELECT, catalog views,
-   `EXPLAIN` without `ANALYZE` on statements that write). No load-generating queries on production without the brief allowing it.
+3. **Read-only**: never modify code, data or infrastructure. Databases/MCPs: only reads (SELECT, catalog views).
+   **Exception: `EXPLAIN`** is allowed even on engines that store the plan in explain tables; never execute the
+   statement itself when it writes (no `EXPLAIN ANALYZE` on DML). Never use write tools an MCP may expose.
+   No load-generating queries on production without the brief allowing it.
 4. **Sensitive data**: mask personal/secret data (national IDs, e-mails, tokens, passwords, card numbers) in anything you write.
 5. **Critical gaps**: if a missing fact would change your conclusions materially, record it as a `question` finding
    (who can answer / how to obtain it). Do not ask the user directly — the orchestrator decides.
