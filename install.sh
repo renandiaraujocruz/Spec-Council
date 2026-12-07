@@ -98,6 +98,7 @@ EOF
     done
 fi
 
+shopt -s nullglob
 chmod +x "$skill"/scripts/*.sh "$skill"/scripts/*.py "$skill/install.sh" 2>/dev/null || warn "could not mark the scripts as executable"
 for f in "$skill"/scripts/*.sh "$skill"/scripts/*.py "$skill"/install.sh; do
     if grep -q $'\r' "$f"; then warn "$f has CRLF; run 'git -C \"$skill\" add --renormalize .' or dos2unix"; fi
@@ -105,8 +106,8 @@ done
 if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
     echo "Python found: helper scripts ready."
 elif command -v pwsh >/dev/null 2>&1; then
-    warn "Python missing: the model draw will use pick_models.ps1 (pwsh); thread_dump_summary.py requires Python 3."
+    warn "Python missing: the model draw will use pick_models.ps1 (pwsh)."
 else
-    warn "Python 3 missing: install it for the model draw and the thread dump summary."
+    warn "Python 3 and pwsh missing: install one of them for the model draw (or apply it by hand, see SKILL.md)."
 fi
 echo "Done. Restart Copilot CLI / Claude Code to load the skill and agents."

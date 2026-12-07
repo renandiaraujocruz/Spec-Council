@@ -1,11 +1,11 @@
 ---
 name: spec-council
 description: >
-  Structured, multi-model "council" to expand and stress-test a problem specification: solution architecture,
-  systems analysis, new ideas, code investigation and production diagnosis (thread dumps, heap dumps, Grafana
-  metrics, database telemetry). Use when the user wants to specify, refine, challenge or investigate something in
-  depth and find blind spots — weaknesses, strengths, risks and opportunities — e.g. "specify", "analyze",
-  "investigate", "diagnose", "council", "brainstorm", "review this idea/architecture", "weak points",
+  Structured, multi-model "council" to expand and stress-test a problem specification: new ideas, solution
+  architecture, systems analysis and root-cause investigation, with diverse perspectives, hypotheses debated on
+  evidence and an independent judge. Use when the user wants to specify, refine, challenge or investigate a problem
+  in depth and find blind spots — weaknesses, strengths, risks and opportunities — e.g. "specify", "analyze",
+  "investigate the root cause", "council", "brainstorm", "review this idea/architecture", "weak points",
   "red team", "spec council", "/spec-council" (in any language). Also to resume a previous council run.
 license: MIT
 ---
@@ -45,9 +45,11 @@ asks for another language.
    are high (production incident with business impact, one-way-door architecture decision, regulatory exposure).
 4. **Evidence source inventory** (brief §9): repositories/paths in the workspace; artifacts the user mentioned
    (thread dumps, heap dumps/histograms, logs, traces, exports); **MCP servers present in your tool list** (e.g.
-   Grafana, databases, issue trackers, docs); time window; environment. Note what is missing.
+   metrics, databases, logs, issue trackers, docs); **other tools and skills the session offers** that can collect
+   or process evidence; time window; environment. Note what is missing.
 5. Apply `lenses/assumption-mapping.md` to the brief. Ask the user only about critical gaps (one form). For missing
-   runtime evidence, tell them exactly what to collect (see `lenses/thread-dump.md`, `lenses/heap-dump.md`).
+   runtime evidence, tell them what to collect, when and in which conditions (`lenses/runtime-evidence.md`); for the
+   exact commands rely on the tools and skills available for that kind of artifact.
 6. Show the user a 5-line summary of the brief (mode, depth, roster, sources) and continue — no approval wait unless
    something critical is unclear.
 
@@ -99,7 +101,7 @@ SKILL_DIR=<abs path>  RUN_DIR=<abs path>  ROUND=<n>  MODE=<mode>  DEPTH=<depth> 
    Lenses and templates referenced there are under SKILL_DIR.
 2. Read RUN_DIR/00-brief.md and, if present, RUN_DIR/01-evidence.md.
    <ROUND>=2+: also read RUN_DIR/02-council/round-<n>/_packet.md (anonymized findings and disputes) and answer every dispute.
-3. Context: <repos/paths, artifact paths, MCP servers available, time window, constraints, how to run Python (§6)>.
+3. Context: <repos/paths, artifact paths, MCP servers and other tools/skills available, time window, constraints>.
 4. Write your report in LANGUAGE to RUN_DIR/02-council/round-<n>/<ROLE>.md (create folders as needed).
    If you cannot write files, return the full report as your final message instead.
 5. Final message: summary of at most 10 lines. Do not try to identify other council members.
@@ -123,16 +125,17 @@ If a member fails or times out, retry once with the next model the picker would 
 5. **Close** — show the user: executive summary, top priorities, unresolved dissent, open questions, and the
    `RUN_DIR` path. Offer next steps: run validations, deepen a topic (`full`), or resume later.
 
-## 6. Runtime evidence helpers
-- Running Python: try `python3`, `python`, `py -3`; on Windows without Python use WSL:
+## 6. Runtime evidence
+- The council reasons about evidence; it does not ship tools to collect or parse it. Collect and pre-process dumps,
+  metrics, logs, traces and database telemetry with the tools, MCP servers and skills the session offers for that
+  kind of artifact, and judge the result with `lenses/runtime-evidence.md`.
+- Never load huge or binary artifacts (heap dumps, multi-GB logs) into context: use a tool that summarizes them, or
+  the `summarizer` role for large text.
+- Read-only, bounded windows, baseline comparison. Subagents inherit the session's MCP servers in Copilot and Claude
+  Code; if one is not reachable from a subagent, query it yourself and save the results under `RUN_DIR/evidence/`.
+- If no tool exists for an artifact, record the gap and tell the user what to collect or which tool would help.
+- Running Python (model draw): try `python3`, `python`, `py -3`; on Windows without Python, WSL works:
   `wsl python3 "$(wsl wslpath -a '<C:\path\script.py>')" <args with paths converted by wslpath>`.
-  If no Python is available, analyze dumps directly with grep/view guided by `lenses/thread-dump.md`.
-- Thread dumps: `scripts/thread_dump_summary.py <dumps...> [--json]` (multiple dumps or a log with several dumps).
-- Heap: `scripts/heap_dump_report.sh` (Linux/macOS/Git Bash/WSL) or `scripts/heap_dump_report.ps1` (Windows) on a
-  `.hprof` (Eclipse MAT headless) or on class histograms (growth between snapshots). Never read `.hprof` directly.
-- Grafana / database MCPs: read-only, bounded windows, baseline comparison — `lenses/metrics-red-use.md`, `lenses/database.md`.
-  Subagents inherit the session's MCP servers in Copilot and Claude Code; if one is not reachable from a subagent,
-  query it yourself and save the results under `RUN_DIR/evidence/` for the members.
 - Helper scripts print in English; translate what you show the user into `LANGUAGE`.
 
 ## 7. Resume and iterate

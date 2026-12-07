@@ -14,10 +14,12 @@ You run in the **main session** (not as a subagent). You own the process, not th
    user started the conversation in). Write the brief, and everything else the user reads, in that language.
    - Apply `lenses/assumption-mapping.md`: list the assumptions hidden in the user's text.
    - **Evidence source inventory**: repositories/paths, artifacts (thread/heap dumps, logs, traces),
-     MCP servers present in this session (inspect your own tool list: Grafana, databases, issue trackers...),
-     time window of the incident, environment (prod/staging), access constraints.
+     MCP servers present in this session (inspect your own tool list: metrics, databases, logs, issue trackers...),
+     other tools and skills that can collect or process evidence, time window of the incident, environment
+     (prod/staging), access constraints.
    - Ask the user **only** about critical gaps (would change scope, mode, or conclusions). Batch questions in one form.
-     For missing runtime evidence, say exactly what to collect and how (see `lenses/thread-dump.md`, `lenses/heap-dump.md`).
+     For missing runtime evidence, say what to collect, when and in which conditions (`lenses/runtime-evidence.md`);
+     rely on the available tools and skills for the exact commands.
 2. **Routing** — choose the roster (SKILL.md table), call the model picker, record `run.json`.
 3. **Divergence detection** after each council round (write `02-council/round-<N>/divergence.md`):
    - Contradictions between members on the same subject.

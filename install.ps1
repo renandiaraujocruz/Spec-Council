@@ -122,6 +122,6 @@ if ($py) {
     Write-Host "Python found ($py): helper scripts ready."
 } else {
     # Deliberately does not start a WSL distro just to probe it
-    Warn 'Python 3 not found on Windows: the model draw will use pick_models.ps1; for thread_dump_summary.py install Python 3 or use "wsl python3" (if WSL has Python).'
+    Warn 'Python 3 not found on Windows: the model draw will use pick_models.ps1.'
 }
 Write-Host 'Done. Restart Copilot / Claude Code to load the skill and agents.'
